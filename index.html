@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing da sua edícula · BASALTO Arquitetura • Engenharia</title>
+<meta name="theme-color" content="#F4F3F0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F4F3F0'/%3E%3Cpath d='M32 10 L46 54 H18 Z' fill='none' stroke='%233B3B3B' stroke-width='3'/%3E%3Cpath d='M32 40 L36.4 54 H27.6 Z' fill='%230A4B6E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Antes de tudo: fundo claro, sem flash */
+  html, body { background: #FAF9F6; color: #3B3B3B; }
+
+  /* ===== Tokens BASALTO, tema claro (Manual de Identidade Visual) ===== */
+  :root{
+    --brand-grafite:#3B3B3B; --brand-azul:#0A4B6E; --brand-azul-noite:#0F2D3C; --brand-dourado:#C39150; --brand-branco:#FFFFFF;
+    --papel:#FAF9F6;              /* fundo: branco quente, quase papel */
+    --surface:#FFFFFF;            /* campos e opções */
+    --tint:#EEF3F6;               /* azul muito leve: opção marcada */
+    --ink:#3B3B3B; --ink-muted:#5E5E5E; --ink-subtle:#6B6B6B;
+    --line:#E7E4DE; --line-strong:#C9C5BD; --line-hover:#8C877E;
+    --primary:var(--brand-azul); --primary-hover:var(--brand-azul-noite); --on-primary:#FFFFFF;
+    --accent:var(--brand-dourado); --focus:var(--brand-azul); --danger:#9E1B26;
+    --font:"Montserrat",system-ui,sans-serif;
+    --radius:10px; --radius-pill:999px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --coluna:640px; --pad-x:40px;
+    --sombra:0 1px 2px rgba(15,45,60,.04),0 8px 24px rgba(15,45,60,.06);
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;overflow-x:hidden}
+  /* Fundo: papel com um toque de luz azul no topo, bem discreto */
+  .fundo{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(1200px 520px at 50% -10%,rgba(10,75,110,.07),transparent 70%),var(--papel)}
+
+  /* ===== Estrutura: tudo numa coluna central ===== */
+  .pagina{position:relative;z-index:1;min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px var(--pad-x)}
+  .logo{display:block;width:180px;height:auto}
+  main{display:flex;align-items:center;justify-content:center;padding:24px var(--pad-x) 40px}
+  .abertura,.form-area{width:100%;max-width:var(--coluna)}
+
+  .label{font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-subtle)}
+
+  /* ===== Abertura ===== */
+  .abertura{text-align:center}
+  .abertura > .label{display:inline-flex;align-items:center;gap:12px;margin-bottom:24px}
+  .abertura > .label::before,.abertura > .label::after{content:"";width:24px;height:1px;background:var(--accent)}
+  h1{font-weight:700;font-size:clamp(38px,5.4vw,60px);line-height:1.08;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+  h1 span{color:var(--brand-azul);font-weight:400}
+  .lede{margin:22px auto 0;font-size:18px;line-height:1.65;color:var(--ink-muted);max-width:44ch}
+  .acoes{margin-top:36px;display:flex;justify-content:center}
+  .meta{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font-size:14px;color:var(--ink-subtle)}
+  .meta li{display:flex;align-items:center;gap:6px}
+  .meta li + li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--line-strong);margin-right:22px}
+  .meta strong{color:var(--ink);font-weight:700}
+
+  .ap{opacity:0;transform:translateY(14px);animation:ap .8s var(--ease) forwards}
+  @keyframes ap{to{opacity:1;transform:none}}
+
+  /* ===== Botões ===== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--font);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1;border:0;cursor:pointer;padding:0 30px;min-height:52px;border-radius:var(--radius-pill);transition:background .2s,color .2s,box-shadow .2s,transform .2s;text-decoration:none;white-space:nowrap}
+  .btn:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+  .btn--primary{background:var(--primary);color:var(--on-primary);box-shadow:0 6px 18px rgba(10,75,110,.22)}
+  .btn--primary:hover:not([disabled]){background:var(--primary-hover);transform:translateY(-1px)}
+  .btn--ghost{background:none;color:var(--ink-muted);padding:0 6px;min-height:48px;letter-spacing:.04em}
+  .btn--ghost:hover{color:var(--ink)}
+  .btn .seta{transition:transform .25s var(--ease)}
+  .btn:hover .seta{transform:translateX(3px)}
+  .btn[disabled]{opacity:.5;cursor:wait}
+
+  /* ===== Formulário ===== */
+  .form-area{display:none}
+  body.em-form .abertura{display:none}
+  body.em-form .form-area{display:block}
+
+  .progresso{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:40px}
+  .progresso i{display:block;height:100%;width:0;background:var(--primary);border-radius:4px;transition:width .6s var(--ease)}
+
+  .passo{display:none;min-height:340px}
+  .passo.ativo{display:block}
+  .passo.ativo > *{opacity:0;transform:translateY(12px);animation:ap .6s var(--ease) forwards}
+  .passo.ativo > *:nth-child(2){animation-delay:.05s}.passo.ativo > *:nth-child(3){animation-delay:.1s}
+  .passo.ativo > *:nth-child(4){animation-delay:.15s}.passo.ativo > *:nth-child(n+5){animation-delay:.2s}
+
+  .sec-top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .sec-num{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--brand-azul)}
+  .sec-top .label::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--line-strong);vertical-align:middle;margin-right:10px}
+  .q-num{margin-left:auto;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink-subtle);font-variant-numeric:tabular-nums}
+
+  h2{font-weight:700;font-size:clamp(26px,3vw,34px);line-height:1.22;letter-spacing:-.01em;color:var(--ink);text-wrap:balance;margin-bottom:10px}
+  h2 label{cursor:text}
+  .sub{color:var(--ink-muted);font-size:16px;line-height:1.6;margin-bottom:28px;max-width:52ch}
+  h2 + :not(.sub){margin-top:28px}
+
+  /* Campos da tela de dados */
+  .campo{margin-bottom:22px;display:flex;flex-direction:column;gap:8px}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .campo .label{letter-spacing:.12em;color:var(--ink-muted)}
+  .campo .label small{letter-spacing:.06em;text-transform:none;font-weight:500;color:var(--ink-subtle);margin-left:6px;font-size:12px}
+  input[type=text],input[type=email],input[type=tel],textarea{font-family:var(--font);font-size:17px;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius);padding:12px 16px;min-height:52px;width:100%;transition:border-color .2s,box-shadow .2s}
+  textarea{resize:vertical;min-height:120px;line-height:1.55}
+  input::placeholder,textarea::placeholder{color:#8C877E}
+  input:hover,textarea:hover{border-color:var(--line-hover)}
+  input:focus,textarea:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 4px rgba(10,75,110,.12)}
+  .dica{font-size:13px;line-height:1.45;color:var(--ink-muted)}
+  .campo.erro input{border-color:var(--danger);box-shadow:0 0 0 4px rgba(158,27,38,.08)}
+  .campo.erro .dica{color:var(--danger)}
+
+  /* Resposta única de texto: linha de base, como no Typeform */
+  .passo > input[type=text],.passo > textarea{background:transparent;border:0;border-bottom:2px solid var(--line-strong);border-radius:0;font-size:22px;padding:10px 2px;min-height:58px;box-shadow:none}
+  .passo > textarea{font-size:19px;min-height:120px}
+  .passo > input:focus,.passo > textarea:focus{border-bottom-color:var(--primary);box-shadow:0 2px 0 0 var(--primary)}
+
+  /* Opções */
+  .opcoes{display:flex;flex-wrap:wrap;gap:10px}
+  .opcoes label{position:relative;cursor:pointer;display:block}
+  .opcoes input{position:absolute;opacity:0;pointer-events:none}
+  .opcoes span{display:flex;align-items:center;gap:14px;min-height:48px;padding:0 18px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);font-size:16px;color:var(--ink);transition:border-color .15s,background .15s,box-shadow .15s}
+  .opcoes label:hover span{border-color:var(--line-hover)}
+  .opcoes input:checked + span{border-color:var(--primary);background:var(--tint);box-shadow:inset 0 0 0 1px var(--primary);font-weight:600}
+  .opcoes input:focus-visible + span{outline:2px solid var(--focus);outline-offset:2px}
+  .opcoes--linha span{border-radius:var(--radius-pill);min-height:44px}
+
+  .passo > .opcoes{flex-direction:column;flex-wrap:nowrap;max-width:440px;gap:10px}
+  .passo > .opcoes span{min-height:56px;padding:0 16px 0 12px;box-shadow:var(--sombra)}
+  .passo > .opcoes input:checked + span{box-shadow:inset 0 0 0 1px var(--primary)}
+  .opcoes kbd{display:inline-grid;place-items:center;width:28px;height:28px;flex:none;border:1px solid var(--line-strong);border-radius:6px;font:700 12px/1 var(--font);color:var(--ink-muted);background:var(--papel);transition:all .15s}
+  .opcoes input:checked + span kbd{background:var(--primary);border-color:var(--primary);color:#fff}
+  .passo > .opcoes span::after{content:"";margin-left:auto;width:18px;flex:none}
+  .passo > .opcoes input:checked + span::after{content:"✓";color:var(--primary);font-weight:700;text-align:center}
+
+  /* Contador */
+  .contador{display:flex;align-items:center;gap:28px}
+  .contador output{font-weight:700;font-size:clamp(64px,8vw,88px);letter-spacing:-.02em;line-height:1;min-width:1.4ch;color:var(--ink);font-variant-numeric:tabular-nums}
+  .contador .bts{display:flex;gap:10px}
+  .contador button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;box-shadow:var(--sombra);transition:all .2s}
+  .contador button:hover{border-color:var(--primary);color:var(--primary)}
+  .contador button:active{background:var(--primary);color:#fff}
+  .contador button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+
+  .atalho{margin-top:20px;font-size:13px;color:var(--ink-subtle)}
+  .atalho kbd{font:700 11px/1 var(--font);border:1px solid var(--line-strong);border-radius:4px;padding:3px 6px;margin:0 2px;background:var(--surface)}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:40px}
+  .nav > div{display:flex;align-items:center;gap:18px}
+  .nav .enter{font-size:12px;letter-spacing:.06em;text-transform:none;font-weight:500}
+  .nav .enter b{font-weight:700;color:var(--ink-muted)}
+  .aviso-erro{display:none;margin-top:16px;color:var(--danger);font-size:15px}
+
+  /* Final */
+  .fim{display:none;text-align:center;padding:24px 0}
+  .fim.ativo{display:block}
+  .fim > *{opacity:0;transform:translateY(12px);animation:ap .8s var(--ease) forwards}
+  .fim > *:nth-child(2){animation-delay:.1s}.fim > *:nth-child(3){animation-delay:.2s}
+  .fim .selo{width:64px;height:64px;margin:0 auto 24px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--primary);font-size:28px;font-weight:700}
+  .fim h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:16px}
+  .fim p{color:var(--ink-muted);font-size:18px;line-height:1.6;max-width:40ch;margin:0 auto}
+
+  /* Assinatura do responsável técnico */
+  .assinatura{display:flex;flex-direction:column;align-items:center;gap:4px;margin:40px auto 0;padding-top:24px;border-top:1px solid var(--line);max-width:320px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-subtle)}
+  .assinatura__nome{font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+  .fim p.assinatura{font-size:11px;line-height:1.4;max-width:320px;margin-top:40px;color:var(--ink-subtle)}
+  footer{display:flex;justify-content:space-between;padding:0 var(--pad-x) 24px}
+  body.no-form footer{visibility:hidden}
+
+  /* ===== Tablet ===== */
+  @media (max-width:900px){
+    :root{--pad-x:24px}
+    header .label{display:none}
+    .nav .enter{display:none}
+    footer .label:last-child{display:none}
+  }
+
+  /* ===== Celular ===== */
+  button,.opcoes label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  @media (max-width:640px){
+    :root{--pad-x:20px}
+    body{font-size:16px}
+    header{padding:max(18px,env(safe-area-inset-top)) var(--pad-x) 8px}
+    .logo{width:150px}
+    main{align-items:flex-start;padding-top:12px}
+    .abertura{padding-top:7vh}
+    h1{font-size:clamp(34px,10vw,44px)}
+    .lede{font-size:16px}
+    .acoes .btn{width:100%}
+    .meta{gap:6px 18px;font-size:13px}
+    .meta li + li::before{margin-right:12px}
+    .progresso{margin-bottom:28px}
+    .passo{min-height:0}
+    h2{font-size:24px}
+    .sub{font-size:15px;margin-bottom:22px}
+    .grade{grid-template-columns:1fr}
+    .passo > input[type=text]{font-size:20px}
+    .passo > .opcoes{max-width:none}
+    .contador output{font-size:72px}
+    .atalho{display:none}
+    /* Botões fixos no rodapé, ao alcance do polegar */
+    .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:12px var(--pad-x) max(12px,env(safe-area-inset-bottom));background:rgba(250,249,246,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+    .nav > div{flex:1;justify-content:flex-end}
+    #avancar{width:100%;max-width:300px}
+    body.em-form .pagina{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+    footer{padding-bottom:16px;justify-content:center}
+  }
+  /* Telas de toque */
+  @media (hover:none){
+    .btn--primary:hover:not([disabled]){background:var(--primary);transform:none}
+    .btn--primary:active:not([disabled]){background:var(--primary-hover)}
+    .opcoes label:hover span{border-color:var(--line-strong)}
+    .opcoes input:checked + span{border-color:var(--primary)}
+    .contador button:hover{border-color:var(--line-strong);color:var(--ink)}
+    .btn:hover .seta{transform:none}
+    .atalho,.opcoes kbd{display:none}
+    .passo > .opcoes span{padding-left:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body class="no-form">
+<div class="fundo" aria-hidden="true"></div>
+
+
+<div class="pagina">
+  <header>
+    <a href="#" id="inicio" aria-label="BASALTO Arquitetura e Engenharia">
+      <!-- Logotipo horizontal, versão original: Grafite + triângulo Azul (manual) -->
+      <svg class="logo ap" viewBox="0 0 1943.6 306" role="img" aria-label="BASALTO Arquitetura e Engenharia"><g transform="scale(0.36213)"><path fill="#3B3B3B" fill-rule="evenodd" d="M-0.00 422.48L-0.00 -0.04L236.75 0.30C498.64 0.67 476.92 0.12 505.00 7.09C579.92 25.68 642.74 83.17 667.84 156.12C677.14 183.15 680.43 203.13 680.41 232.50C680.40 266.97 675.59 290.19 660.95 326.53C659.730 329.56 659.75 329.59 671.98 341.53C715.32 383.86 743.04 434.16 755.48 493.08C763.16 529.45 763.37 572.14 756.06 608.50C737.96 698.48 678.74 775.24 596.33 815.55C569.93 828.46 542.38 837.04 510.50 842.28C497.79 844.37 494.64 844.42 369.77 844.75L242.04 845.08L263.10 812.08L284.15 779.09L389.83 778.72C491.99 778.36 495.85 778.28 506.00 776.27C530.52 771.42 547.27 765.91 567.50 756.04C584.52 747.73 601.22 737.14 600.69 735.00C600.29 733.41 377.49 383.34 375.60 381.33C374.60 380.26 302.20 493.20 100.30 810.75L78.53 845.00L39.26 845.00L0.00 845.00L-0.00 422.48ZM221.50 498.21C305.65 366.17 374.88 258.50 375.33 258.95C375.79 259.40 437.50 355.990 512.45 473.59C587.41 591.19 649.14 687.55 649.63 687.71C650.69 688.06 663.04 669.53 668.75 659.00C688.55 622.50 698.42 576.12 695.03 535.50C688.43 456.45 643.36 387.61 574.25 351.03L567.99 347.72L572.31 343.10C594.79 319.07 610.43 283.56 614.06 248.31C622.16 169.78 571.05 94.63 494.50 72.52C472.56 66.18 489.16 66.64 267.75 66.28L66.00 65.96L66.03 403.73C66.06 669.46 66.32 741.16 67.28 739.90C67.95 739.02 137.35 630.26 221.50 498.21Z"/><path fill="#0A4B6E" fill-rule="evenodd" d="M285.00 778.37C285.00 778.03 305.14 746.11 329.75 707.45C363.67 654.17 374.78 637.44 375.65 638.33C377.01 639.71 465.00 777.74 465.00 778.49C465.00 778.77 424.50 779.00 375.00 779.00C325.50 779.00 285.00 778.72 285.00 778.37Z"/></g><g transform="translate(413.6 0)"><path fill="#3B3B3B" fill-rule="evenodd" d="M251.42 304.58C249.73 303.84 246.75 301.84 244.79 300.12C242.84 298.40 240.17 297.00 238.87 296.99C234.87 296.97 226.52 292.46 223.32 288.57C213.36 276.49 217.92 257.52 232.22 251.55C236.80 249.64 247.93 249.53 252.28 251.35C261.44 255.19 266.43 262.97 266.47 273.50C266.50 279.42 266.06 281.25 263.66 285.33C260.78 290.24 253.30 296.00 249.80 296.00C247.12 296.00 247.62 297.23 251.32 299.75C255.44 302.56 260.88 302.67 264.25 300.01C266.33 298.39 266.98 298.27 267.89 299.36C268.72 300.37 268.56 301.07 267.25 302.22C262.67 306.21 257.08 307.04 251.42 304.58ZM101.26 296.25C101.47 295.84 106.30 285.24 112.00 272.70C125.57 242.87 123.89 242.85 137.70 272.90C143.37 285.22 148.00 295.68 148.00 296.15C148.00 296.62 146.98 297.00 145.72 297.00C143.88 297.00 142.91 295.77 140.61 290.50L137.78 284.00L124.84 284.00L111.89 284.00L108.85 290.50C106.32 295.92 105.40 297.00 103.35 297.00C101.99 297.00 101.05 296.66 101.26 296.25ZM165.00 273.50L165.00 250.00L176.79 250.00C187.04 250.00 189.15 250.29 192.98 252.25C199.40 255.53 201.51 258.93 201.47 265.95C201.44 270.68 200.94 272.39 198.72 275.30C197.22 277.26 195.10 279.15 194.00 279.50C192.90 279.85 192.00 280.56 192.00 281.08C192.00 281.60 194.25 285.12 197.00 288.91C199.75 292.69 202.00 296.05 202.00 296.39C202.00 296.73 200.93 297.00 199.62 297.00C197.80 297.00 196.06 295.27 192.07 289.50L186.88 282.00L178.44 282.00L170.00 282.00L170.00 289.50C170.00 296.83 169.94 297.00 167.50 297.00L165.00 297.00L165.00 273.50ZM296.02 294.75C287.50 290.40 286.11 286.14 286.04 264.25L286.00 250.00L288.42 250.00L290.83 250.00L291.17 266.93C291.47 282.17 291.71 284.14 293.57 286.68C300.07 295.53 313.32 294.59 318.25 284.93C319.69 282.09 320.00 278.77 320.00 265.75L320.00 250.00L322.50 250.00L325.00 250.00L324.96 264.25C324.91 280.31 324.09 286.03 321.31 289.86C318.40 293.85 311.43 297.00 305.50 297.00C302.21 297.00 298.88 296.21 296.02 294.75ZM349.00 273.50C349.00 250.67 349.06 250.00 351.00 250.00C352.94 250.00 353.00 250.67 353.00 273.50C353.00 296.33 352.94 297.00 351.00 297.00C349.06 297.00 349.00 296.33 349.00 273.50ZM386.00 275.50L386.00 254.00L378.00 254.00C370.67 254.00 370.00 253.83 370.00 252.00C370.00 250.07 370.67 250.00 388.50 250.00C406.33 250.00 407.00 250.07 407.00 252.00C407.00 253.83 406.33 254.00 399.00 254.00L391.00 254.00L391.00 275.50L391.00 297.00L388.50 297.00L386.00 297.00L386.00 275.50ZM424.00 273.50L424.00 250.00L440.00 250.00C455.33 250.00 456.00 250.08 456.00 252.00C456.00 253.90 455.33 254.00 442.50 254.00L429.00 254.00L429.00 262.50L429.00 271.00L441.00 271.00C452.33 271.00 453.00 271.11 453.00 273.00C453.00 274.89 452.33 275.00 441.00 275.00L429.00 275.00L429.00 284.00L429.00 293.00L443.00 293.00C456.33 293.00 457.00 293.10 457.00 295.00C457.00 296.92 456.33 297.00 440.50 297.00L424.00 297.00L424.00 273.50ZM486.00 275.50L486.00 254.00L478.00 254.00C470.67 254.00 470.00 253.83 470.00 252.00C470.00 250.07 470.67 250.00 489.00 250.00C507.33 250.00 508.00 250.07 508.00 252.00C508.00 253.84 507.33 254.00 499.50 254.00L491.00 254.00L491.00 275.50L491.00 297.00L488.50 297.00L486.00 297.00L486.00 275.50ZM531.96 294.70C528.98 293.12 526.88 291.02 525.30 288.04C523.16 283.99 523.00 282.50 523.00 266.84L523.00 250.00L525.50 250.00L528.00 250.00L528.00 266.03C528.00 287.88 529.68 291.41 540.62 292.59C546.73 293.25 551.60 290.93 554.44 286.02C556.17 283.03 556.50 280.30 556.84 266.27C557.21 251.14 557.37 250.00 559.12 250.00C560.89 250.00 561.00 251.02 561.00 266.84C561.00 282.50 560.84 283.99 558.70 288.04C554.16 296.62 541.54 299.76 531.96 294.70ZM585.00 273.40L585.00 249.80L597.75 250.15C608.83 250.45 610.97 250.79 614.08 252.73C619.39 256.03 621.38 260.41 620.79 267.50C620.37 272.58 619.86 273.74 616.82 276.53C614.90 278.28 612.72 279.93 611.97 280.18C611.01 280.50 612.34 283.09 616.43 288.89C622.22 297.11 622.23 297.16 619.41 296.83C617.19 296.57 615.50 294.96 611.54 289.29L606.50 282.09L597.75 282.04L589.00 282.00L589.00 289.50C589.00 296.33 588.82 297.00 587.00 297.00C585.06 297.00 585.00 296.33 585.00 273.40ZM635.24 295.25C635.51 294.29 640.16 283.71 645.58 271.75C658.73 242.75 657.21 242.71 670.76 272.47C676.39 284.82 681.00 295.40 681.00 295.97C681.00 296.53 680.07 297.00 678.94 297.00C677.37 297.00 676.17 295.45 673.93 290.50L670.98 284.00L657.95 284.00L644.92 284.00L642.00 290.50C639.72 295.59 638.62 297.00 636.93 297.00C635.35 297.00 634.90 296.52 635.24 295.25ZM1022.33 296.04C1011.56 294.35 1003.00 284.39 1003.00 273.54C1003.00 263.80 1006.78 256.98 1014.78 252.27C1018.88 249.87 1020.56 249.50 1027.50 249.50C1034.49 249.50 1036.11 249.86 1040.33 252.34C1044.90 255.02 1045.07 255.27 1043.50 257.00C1041.90 258.77 1041.72 258.75 1038.41 256.50C1028.70 249.91 1013.10 254.59 1009.06 265.32C1006.46 272.21 1008.67 282.68 1013.68 287.21C1018.77 291.81 1029.69 293.41 1036.53 290.55L1040.00 289.10L1040.00 281.05C1040.00 273.10 1040.03 273.00 1042.54 273.00L1045.08 273.00L1044.79 282.18L1044.50 291.36L1040.00 293.55C1034.83 296.07 1028.34 296.98 1022.33 296.04ZM891.00 272.50L891.00 249.00L907.00 249.00L923.00 249.00L923.00 251.50L923.00 254.00L909.00 254.00L895.00 254.00L895.00 262.00L895.00 270.00L907.50 270.00C919.27 270.00 920.00 270.12 920.00 271.97C920.00 273.81 919.17 273.96 907.75 274.22L895.50 274.50L895.21 283.25L894.92 292.00L909.46 292.00C923.33 292.00 924.00 292.09 924.00 294.00C924.00 295.92 923.33 296.00 907.50 296.00L891.00 296.00L891.00 272.50ZM944.00 272.50C944.00 250.32 944.10 249.00 945.85 249.00C947.05 249.00 952.99 255.67 962.85 268.10L978.00 287.20L978.00 268.10L978.00 249.00L980.50 249.00L983.00 249.00L983.00 272.50L983.00 296.00L980.75 295.94C979.05 295.90 974.95 291.38 964.00 277.44L949.50 259.00L949.23 277.50L948.96 296.00L946.48 296.00L944.00 296.00L944.00 272.50ZM1067.00 272.50L1067.00 249.00L1083.00 249.00L1099.00 249.00L1099.00 251.50L1099.00 254.00L1085.50 254.00L1072.00 254.00L1072.00 262.00L1072.00 270.00L1084.00 270.00C1095.33 270.00 1096.00 270.11 1096.00 272.00C1096.00 273.89 1095.33 274.00 1084.00 274.00L1072.00 274.00L1072.00 283.00L1072.00 292.00L1086.00 292.00C1099.33 292.00 1100.00 292.10 1100.00 294.00C1100.00 295.92 1099.33 296.00 1083.50 296.00L1067.00 296.00L1067.00 272.50ZM1121.00 272.50C1121.00 250.77 1121.13 249.00 1122.75 249.05C1123.80 249.08 1130.48 256.70 1139.50 268.18L1154.50 287.26L1154.77 268.13C1155.03 249.83 1155.13 249.00 1157.02 249.00C1158.94 249.00 1159.00 249.75 1159.00 272.50C1159.00 294.66 1158.89 296.00 1157.16 296.00C1155.97 296.00 1150.07 289.39 1140.41 277.25L1125.50 258.50L1125.23 277.25C1124.97 295.17 1124.87 296.00 1122.98 296.00C1121.06 296.00 1121.00 295.25 1121.00 272.50ZM1184.00 272.50C1184.00 249.67 1184.06 249.00 1186.00 249.00C1187.87 249.00 1188.00 249.67 1188.00 259.50L1188.00 270.00L1203.00 270.00L1218.00 270.00L1218.00 259.50C1218.00 249.67 1218.13 249.00 1220.00 249.00C1221.94 249.00 1222.00 249.67 1222.00 272.50C1222.00 295.20 1221.93 296.00 1220.03 296.00C1218.22 296.00 1218.05 295.18 1217.78 285.25L1217.50 274.50L1203.00 274.50L1188.50 274.50L1188.22 285.25C1187.95 295.18 1187.78 296.00 1185.97 296.00C1184.07 296.00 1184.00 295.20 1184.00 272.50ZM1242.61 288.25C1244.57 283.99 1249.39 273.39 1253.32 264.71C1263.10 243.10 1262.21 242.81 1275.59 272.00C1281.26 284.38 1285.92 294.84 1285.95 295.25C1285.98 295.66 1284.93 296.00 1283.63 296.00C1281.69 296.00 1280.79 294.91 1278.66 290.00L1276.06 284.00L1262.69 284.00L1249.33 284.00L1246.74 290.00C1244.54 295.09 1243.76 296.00 1241.60 296.00L1239.05 296.00L1242.61 288.25ZM1303.00 272.35L1303.00 248.71L1315.33 249.24C1328.86 249.83 1332.01 250.84 1336.38 256.04C1338.60 258.68 1339.00 260.11 1339.00 265.50C1339.00 272.39 1336.98 276.07 1331.62 278.93L1329.05 280.31L1334.55 288.16L1340.05 296.00L1337.27 295.96C1334.99 295.92 1333.62 294.65 1329.46 288.71L1324.41 281.50L1316.21 281.21L1308.00 280.92L1308.00 288.46C1308.00 295.84 1307.95 296.00 1305.50 296.00L1303.00 296.00L1303.00 272.35ZM1360.00 272.50L1360.00 249.00L1362.50 249.00L1365.00 249.00L1365.00 272.50L1365.00 296.00L1362.50 296.00L1360.00 296.00L1360.00 272.50ZM1384.61 288.25C1386.57 283.99 1391.39 273.39 1395.32 264.71C1405.10 243.10 1404.21 242.81 1417.59 272.00C1423.26 284.38 1427.92 294.84 1427.95 295.25C1427.98 295.66 1426.93 296.00 1425.63 296.00C1423.69 296.00 1422.79 294.91 1420.66 290.00L1418.06 284.00L1404.69 284.00L1391.33 284.00L1388.74 290.00C1386.54 295.09 1385.76 296.00 1383.60 296.00L1381.05 296.00L1384.61 288.25ZM248.28 291.94C264.43 287.45 266.76 263.39 251.75 256.12C244.48 252.60 234.21 253.79 228.68 258.79C223.45 263.52 221.39 274.29 224.38 281.28C226.22 285.58 230.90 289.85 235.64 291.54C240.35 293.22 243.34 293.31 248.28 291.94ZM780.37 281.23C775.37 277.18 774.60 270.81 778.56 266.11C785.32 258.08 798.49 264.26 796.55 274.56C795.25 281.54 785.63 285.49 780.37 281.23ZM134.08 275.75C126.70 258.79 124.88 255.50 123.85 257.31C122.53 259.65 114.00 278.89 114.00 279.52C114.00 279.78 118.93 280.00 124.96 280.00L135.93 280.00L134.08 275.75ZM668.83 279.17C665.96 271.98 658.49 256.00 658.00 256.00C657.51 256.00 650.04 271.98 647.17 279.17C646.98 279.62 651.86 280.00 658.00 280.00C664.14 280.00 669.02 279.62 668.83 279.17ZM1273.69 278.75C1271.12 272.64 1263.60 256.34 1263.07 255.75C1262.47 255.08 1251.99 277.34 1252.00 279.25C1252.00 279.66 1257.00 280.00 1263.11 280.00C1271.61 280.00 1274.09 279.71 1273.69 278.75ZM1415.69 278.75C1413.12 272.64 1405.60 256.34 1405.07 255.75C1404.47 255.08 1393.99 277.34 1394.00 279.25C1394.00 279.66 1399.00 280.00 1405.11 280.00C1413.61 280.00 1416.09 279.71 1415.69 278.75ZM188.07 277.00C195.08 275.05 198.73 267.59 195.95 260.89C194.02 256.22 188.43 254.05 178.25 254.02L170.00 254.00L170.00 266.00L170.00 278.00L177.25 277.99C181.24 277.99 186.11 277.54 188.07 277.00ZM608.20 276.82C613.60 275.20 616.00 271.87 616.00 266.00C616.00 257.02 610.53 253.62 597.00 254.18L589.50 254.50L589.21 264.93C589.06 270.67 589.15 275.96 589.43 276.68C590.08 278.38 602.69 278.47 608.20 276.82ZM1329.02 275.13C1336.26 271.25 1336.66 260.20 1329.70 255.96C1327.14 254.40 1324.65 254.01 1317.25 254.00L1308.00 254.00L1308.00 265.50L1308.00 277.00L1316.77 277.00C1323.41 277.00 1326.37 276.55 1329.02 275.13ZM0.00 138.03L0.00 74.00L67.05 74.00C138.89 74.00 136.64 74.15 142.36 69.13C151.43 61.16 148.87 44.51 137.75 39.12C133.46 37.04 132.30 37.00 79.93 36.96L26.50 36.92L14.00 19.75C7.12 10.31 1.35 1.98 1.17 1.24C0.64 -0.89 136.44 -0.02 143.50 2.15C152.40 4.89 160.29 9.37 166.64 15.29C174.12 22.27 178.38 28.68 181.52 37.66C185.67 49.54 185.64 60.28 181.42 74.75C180.95 76.38 181.18 77.00 182.28 77.00C183.11 77.00 187.91 79.06 192.94 81.58C208.28 89.25 220.09 103.10 225.28 119.50C228.54 129.77 228.45 147.59 225.11 157.81C218.98 176.52 204.58 191.35 185.24 198.88L178.50 201.50L89.25 201.78L0.00 202.05L0.00 138.03ZM222.00 201.45C222.00 201.15 250.69 155.89 285.75 100.87C349.34 1.07 349.50 0.83 351.25 3.16C352.21 4.45 381.11 49.60 415.46 103.50L477.92 201.50L456.77 201.77C440.67 201.98 435.32 201.74 434.41 200.77C433.74 200.07 414.89 170.70 392.50 135.50C370.11 100.30 351.26 70.94 350.61 70.25C349.68 69.26 340.26 83.36 307.05 135.50L264.67 202.00L243.34 202.00C231.60 202.00 222.00 201.75 222.00 201.45ZM492.00 184.06L492.00 166.06L566.75 165.78L641.50 165.50L646.83 162.55C656.60 157.14 661.38 149.23 661.38 138.50C661.37 129.96 658.25 123.08 651.92 117.67C644.11 110.98 644.34 111.00 587.98 111.00C540.78 111.00 536.79 110.86 529.59 109.02C518.87 106.28 512.67 102.70 504.47 94.52C493.10 83.17 487.99 71.06 488.01 55.54C488.05 31.03 503.53 10.45 528.00 2.38C533.10 0.70 539.56 0.54 616.38 0.23L699.26 -0.10L697.38 2.78C696.35 4.36 690.33 12.70 684.00 21.32L672.50 36.99L606.00 37.02C543.65 37.04 539.25 37.16 535.46 38.88C521.87 45.05 520.66 63.15 533.29 71.34L537.40 74.00L586.13 74.00C615.54 74.00 637.93 74.43 642.62 75.08C657.69 77.18 672.24 84.84 681.99 95.80C687.90 102.45 694.31 114.79 696.60 123.93C698.78 132.65 698.10 149.05 695.17 158.00C689.10 176.60 674.76 191.28 655.24 198.88L648.50 201.50L570.25 201.78L492.00 202.06L492.00 184.06ZM694.70 200.67C699.22 193.17 820.58 3.17 821.46 2.21C822.41 1.19 835.99 21.83 886.74 101.46L950.83 202.00L929.15 202.00L907.47 202.00L865.10 135.52C841.80 98.96 822.46 69.22 822.12 69.43C821.78 69.64 802.60 99.53 779.50 135.86L737.50 201.91L715.70 201.96C697.84 201.99 694.05 201.76 694.70 200.67ZM970.00 101.00L970.00 0.00L988.00 0.00L1006.00 0.00L1006.00 83.00L1006.00 166.00L1076.00 166.00L1146.00 166.00L1146.00 184.00L1146.00 202.00L1058.00 202.00L970.00 202.00L970.00 101.00ZM1196.00 119.50L1196.00 37.00L1151.00 37.00L1106.00 37.00L1106.00 18.50L1106.00 -0.01L1213.75 0.25L1321.50 0.50L1321.77 18.75L1322.05 37.00L1277.02 37.00L1232.00 37.00L1232.00 119.50L1232.00 202.00L1214.00 202.00L1196.00 202.00L1196.00 119.50ZM1408.68 200.37C1392.27 196.85 1375.36 188.45 1362.37 177.35C1336.97 155.65 1323.64 118.18 1329.47 84.88C1336.79 43.05 1367.48 11.35 1409.30 2.41C1418.75 0.39 1439.25 0.39 1448.70 2.41C1490.52 11.35 1521.21 43.05 1528.53 84.88C1533.37 112.52 1525.61 142.06 1507.61 164.57C1492.89 182.96 1472.15 195.58 1448.68 200.43C1439.11 202.41 1418.02 202.38 1408.68 200.37ZM175.62 163.30C182.23 159.76 185.71 156.29 188.64 150.31C194.04 139.27 191.19 125.60 181.82 117.58C173.95 110.84 175.84 111.00 102.82 111.00L37.00 111.00L37.00 138.53L37.00 166.07L104.25 165.78C171.38 165.50 171.51 165.50 175.62 163.30ZM1441.79 164.44C1466.69 159.41 1487.23 138.89 1492.04 114.25C1493.91 104.66 1492.86 89.08 1489.73 80.19C1480.81 54.82 1455.78 37.03 1429.00 37.03C1402.22 37.03 1377.19 54.82 1368.27 80.19C1365.14 89.08 1364.09 104.66 1365.96 114.25C1369.64 133.12 1382.90 150.32 1400.37 158.90C1414.04 165.62 1427.25 167.38 1441.79 164.44Z"/><path fill="#0A4B6E" fill-rule="evenodd" d="M317.84 189.75C322.13 183.01 331.00 169.07 337.56 158.77C346.69 144.43 349.74 140.33 350.61 141.27C351.90 142.67 389.00 200.95 389.00 201.59C389.00 201.81 371.23 202.00 349.51 202.00L310.03 202.00L317.84 189.75Z"/></g></svg>
+    </a>
+    <span class="label ap" style="animation-delay:.1s" id="topoLabel">Briefing · Edícula</span>
+  </header>
+
+  <main>
+    <!-- ===== Abertura ===== -->
+    <section class="abertura" aria-labelledby="titulo">
+      <p class="label ap" style="animation-delay:.15s">Briefing do projeto</p>
+      <h1 id="titulo" class="ap" style="animation-delay:.25s">Sua edícula começa <span>aqui.</span></h1>
+      <p class="lede ap" style="animation-delay:.4s">Responda algumas perguntas sobre você, o terreno e a casa que você imagina. Com isso preparamos uma proposta do tamanho certo para o seu projeto.</p>
+      <div class="acoes ap" style="animation-delay:.55s">
+        <button type="button" class="btn btn--primary" id="comecar">Começar <span class="seta" aria-hidden="true">→</span></button>
+      </div>
+      <ul class="meta ap" style="animation-delay:.7s"><li><strong>25</strong> perguntas curtas</li><li><strong>5</strong> minutos</li><li>Sem compromisso</li></ul>
+      <p class="assinatura ap" style="animation-delay:.85s"><span class="assinatura__nome">Igor Pires</span><span>Arquiteto e Urbanista · CAU A294724-2</span></p>
+    </section>
+
+    <!-- ===== Formulário ===== -->
+    <div class="form-area">
+      <div class="progresso" id="progresso" aria-hidden="true"><i id="barra"></i></div>
+
+      <form id="form" novalidate>
+        <!-- CONFIGURAÇÃO DO ENVIO: cole aqui a sua chave do Web3Forms -->
+        <input type="hidden" name="access_key" value="COLE_SUA_CHAVE_AQUI">
+        <input type="hidden" name="subject" value="Novo briefing de edícula · BASALTO">
+        <input type="hidden" name="from_name" value="Formulário BASALTO">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <!-- Uma pergunta por tela. data-secao = rótulo da seção mostrado no topo. -->
+
+        <!-- ===== 01 · Sobre você (dados juntos) ===== -->
+        <section class="passo ativo" data-secao="01|Sobre você">
+          <h2>Prazer em conhecer você.</h2>
+          <p class="sub">Comece pelo básico, para sabermos com quem estamos conversando.</p>
+          <div class="campo obrig"><label class="label" for="nome">Seu nome</label><input type="text" id="nome" name="Nome" placeholder="Nome e sobrenome" autocomplete="name" autocapitalize="words" enterkeyhint="next"><span class="dica" hidden>Informe o seu nome.</span></div>
+          <div class="grade">
+            <div class="campo obrig"><label class="label" for="tel">WhatsApp</label><input type="tel" id="tel" name="WhatsApp" placeholder="(69) 00000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="next"><span class="dica" hidden>Informe um número para contato.</span></div>
+            <div class="campo"><label class="label" for="email">E-mail <small>opcional</small></label><input type="email" id="email" name="email" placeholder="voce@email.com" autocomplete="email" autocapitalize="off" enterkeyhint="next"></div>
+          </div>
+          <div class="campo"><span class="label">Melhor horário para conversarmos</span>
+            <div class="opcoes opcoes--linha">
+              <label><input type="radio" name="Melhor horário" value="Manhã"><span>Manhã</span></label>
+              <label><input type="radio" name="Melhor horário" value="Tarde"><span>Tarde</span></label>
+              <label><input type="radio" name="Melhor horário" value="Noite"><span>Noite</span></label>
+              <label><input type="radio" name="Melhor horário" value="Qualquer horário"><span>Qualquer horário</span></label>
+            </div></div>
+        </section>
+
+        <!-- ===== 02 · O terreno ===== -->
+        <section class="passo" data-secao="02|O terreno">
+          <h2><label for="end">Onde fica o terreno?</label></h2>
+          <p class="sub">Rua, bairro e cidade. Se ainda não tiver endereço, conte a região.</p>
+          <input type="text" id="end" name="Endereço do terreno" placeholder="Digite aqui">
+        </section>
+        <section class="passo" data-secao="02|O terreno">
+          <h2><label for="tam">Qual o tamanho do terreno?</label></h2>
+          <p class="sub">Não precisa ser exato. A medida costuma constar no contrato ou na escritura.</p>
+          <input type="text" id="tam" name="Tamanho do terreno" placeholder="Ex.: 10 x 25 m">
+        </section>
+        <section class="passo" data-secao="02|O terreno">
+          <h2>O terreno é reto ou inclinado?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Inclinação" value="Reto"><span>Reto</span></label>
+            <label><input type="radio" name="Inclinação" value="Com subida"><span>Com subida</span></label>
+            <label><input type="radio" name="Inclinação" value="Com descida"><span>Com descida</span></label>
+            <label><input type="radio" name="Inclinação" value="Não sei"><span>Não sei</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="02|O terreno">
+          <h2>Já existe alguma construção nele?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Construção existente" value="Não, está vazio"><span>Não, está vazio</span></label>
+            <label><input type="radio" name="Construção existente" value="Sim"><span>Sim</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="02|O terreno">
+          <h2>Pensa em construir uma casa maior no terreno no futuro?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Casa maior no futuro" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="Casa maior no futuro" value="Não"><span>Não</span></label>
+            <label><input type="radio" name="Casa maior no futuro" value="Talvez"><span>Talvez</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="02|O terreno">
+          <h2>O terreno já tem…</h2>
+          <p class="sub">Marque o que tiver.</p>
+          <div class="opcoes">
+            <label><input type="checkbox" name="Infraestrutura" value="Luz"><span>Luz</span></label>
+            <label><input type="checkbox" name="Infraestrutura" value="Água"><span>Água</span></label>
+            <label><input type="checkbox" name="Infraestrutura" value="Esgoto"><span>Esgoto</span></label>
+            <label><input type="checkbox" name="Infraestrutura" value="Fica em condomínio"><span>Fica em condomínio</span></label>
+          </div>
+        </section>
+
+        <!-- ===== 03 · A casa ===== -->
+        <section class="passo" data-secao="03|A casa">
+          <h2>Quantas pessoas vão morar na casa?</h2>
+          <div class="contador"><output data-nome="Moradores">2</output><div class="bts"><button type="button" data-d="-1" aria-label="Menos">−</button><button type="button" data-d="1" aria-label="Mais">+</button></div></div>
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2>Quantos quartos?</h2>
+          <div class="contador"><output data-nome="Quartos">2</output><div class="bts"><button type="button" data-d="-1" aria-label="Menos">−</button><button type="button" data-d="1" aria-label="Mais">+</button></div></div>
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2>Quantos banheiros?</h2>
+          <div class="contador"><output data-nome="Banheiros">1</output><div class="bts"><button type="button" data-d="-1" aria-label="Menos">−</button><button type="button" data-d="1" aria-label="Mais">+</button></div></div>
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2>Quantas vagas de garagem?</h2>
+          <div class="contador"><output data-nome="Vagas de garagem">1</output><div class="bts"><button type="button" data-d="-1" aria-label="Menos">−</button><button type="button" data-d="1" aria-label="Mais">+</button></div></div>
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2>Como prefere a cozinha?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Cozinha" value="Integrada com a sala"><span>Integrada com a sala</span></label>
+            <label><input type="radio" name="Cozinha" value="Separada"><span>Separada</span></label>
+            <label><input type="radio" name="Cozinha" value="Tanto faz"><span>Tanto faz</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2>O que gostaria de ter na casa?</h2>
+          <p class="sub">Marque quantos quiser.</p>
+          <div class="opcoes">
+            <label><input type="checkbox" name="Ambientes desejados" value="Suíte"><span>Suíte</span></label>
+            <label><input type="checkbox" name="Ambientes desejados" value="Lavanderia"><span>Lavanderia</span></label>
+            <label><input type="checkbox" name="Ambientes desejados" value="Varanda"><span>Varanda</span></label>
+            <label><input type="checkbox" name="Ambientes desejados" value="Churrasqueira"><span>Churrasqueira</span></label>
+            <label><input type="checkbox" name="Ambientes desejados" value="Escritório"><span>Escritório</span></label>
+            <label><input type="checkbox" name="Ambientes desejados" value="Espaço para pets"><span>Espaço para pets</span></label>
+            <label><input type="checkbox" name="Ambientes desejados" value="Jardim"><span>Jardim</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2><label for="area">Que tamanho imagina para a casa?</label></h2>
+          <p class="sub">Um valor aproximado. Se não souber, pode pular.</p>
+          <input type="text" id="area" name="Área desejada" placeholder="Ex.: 60 m²">
+        </section>
+        <section class="passo" data-secao="03|A casa">
+          <h2>Térrea ou com dois andares?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Andares" value="Térrea"><span>Térrea</span></label>
+            <label><input type="radio" name="Andares" value="Dois andares"><span>Dois andares</span></label>
+            <label><input type="radio" name="Andares" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </section>
+
+        <!-- ===== 04 · Seu estilo ===== -->
+        <section class="passo" data-secao="04|Seu estilo">
+          <h2>Que tipo de casa você acha bonita?</h2>
+          <p class="sub">Não existe resposta certa. Marque quantos quiser.</p>
+          <div class="opcoes">
+            <label><input type="checkbox" name="Estilo" value="Moderna"><span>Moderna</span></label>
+            <label><input type="checkbox" name="Estilo" value="Rústica"><span>Rústica</span></label>
+            <label><input type="checkbox" name="Estilo" value="Minimalista"><span>Minimalista</span></label>
+            <label><input type="checkbox" name="Estilo" value="Aconchegante"><span>Aconchegante</span></label>
+            <label><input type="checkbox" name="Estilo" value="Clássica"><span>Clássica</span></label>
+            <label><input type="checkbox" name="Estilo" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="04|Seu estilo">
+          <h2><label for="gosta">O que não pode faltar na sua casa?</label></h2>
+          <textarea id="gosta" name="O que não pode faltar" placeholder="Ex.: muita luz natural, cozinha grande, plantas"></textarea>
+        </section>
+        <section class="passo" data-secao="04|Seu estilo">
+          <h2><label for="naogosta">E o que você não quer de jeito nenhum?</label></h2>
+          <textarea id="naogosta" name="O que não quer" placeholder="Ex.: escadas, ambientes escuros"></textarea>
+        </section>
+
+        <!-- ===== 05 · O projeto ===== -->
+        <section class="passo" data-secao="05|O projeto">
+          <h2>O que você precisa de nós?</h2>
+          <p class="sub">Marque quantos quiser.</p>
+          <div class="opcoes">
+            <label><input type="checkbox" name="Serviços" value="Planta da casa"><span>Planta da casa</span></label>
+            <label><input type="checkbox" name="Serviços" value="Imagens em 3D"><span>Imagens em 3D</span></label>
+            <label><input type="checkbox" name="Serviços" value="Aprovação na prefeitura"><span>Aprovação na prefeitura</span></label>
+            <label><input type="checkbox" name="Serviços" value="Acabamentos e decoração"><span>Acabamentos e decoração</span></label>
+            <label><input type="checkbox" name="Serviços" value="Acompanhamento da obra"><span>Acompanhamento da obra</span></label>
+            <label><input type="checkbox" name="Serviços" value="Ainda não sei, quero orientação"><span>Ainda não sei, quero orientação</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="05|O projeto">
+          <h2>Vai usar financiamento bancário?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Financiamento" value="Sim"><span>Sim</span></label>
+            <label><input type="radio" name="Financiamento" value="Não"><span>Não</span></label>
+            <label><input type="radio" name="Financiamento" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="05|O projeto">
+          <h2>Para quando gostaria do projeto?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Prazo do projeto" value="O quanto antes"><span>O quanto antes</span></label>
+            <label><input type="radio" name="Prazo do projeto" value="Em até 3 meses"><span>Em até 3 meses</span></label>
+            <label><input type="radio" name="Prazo do projeto" value="Sem pressa"><span>Sem pressa</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="05|O projeto">
+          <h2>Quando pensa em começar a obra?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Início da obra" value="Este ano"><span>Este ano</span></label>
+            <label><input type="radio" name="Início da obra" value="Ano que vem"><span>Ano que vem</span></label>
+            <label><input type="radio" name="Início da obra" value="Ainda não sei"><span>Ainda não sei</span></label>
+          </div>
+        </section>
+        <section class="passo" data-secao="05|O projeto">
+          <h2><label for="valor">Quanto pretende investir na construção?</label></h2>
+          <p class="sub">Opcional. Ajuda a pensar um projeto que caiba no seu orçamento.</p>
+          <input type="text" id="valor" name="Valor previsto para a obra" inputmode="decimal" placeholder="Ex.: R$ 200.000,00">
+        </section>
+
+        <!-- ===== 06 · Para finalizar ===== -->
+        <section class="passo" data-secao="06|Para finalizar">
+          <h2><label for="sonho">Conte como você imagina essa casa.</label></h2>
+          <p class="sub">Escreva à vontade. Fotos do terreno ou de casas que você gosta podem ser enviadas depois pelo nosso WhatsApp.</p>
+          <textarea id="sonho" name="Sonho para a casa" placeholder="Escreva aqui" style="min-height:150px"></textarea>
+        </section>
+        <section class="passo" data-secao="06|Para finalizar">
+          <h2>Por último: como você nos conheceu?</h2>
+          <div class="opcoes">
+            <label><input type="radio" name="Como conheceu" value="Indicação"><span>Indicação</span></label>
+            <label><input type="radio" name="Como conheceu" value="Instagram"><span>Instagram</span></label>
+            <label><input type="radio" name="Como conheceu" value="Google"><span>Google</span></label>
+            <label><input type="radio" name="Como conheceu" value="Outro"><span>Outro</span></label>
+          </div>
+        </section>
+
+        <div class="fim" id="fim" role="status">
+          <div class="selo" aria-hidden="true">✓</div>
+          <h2>Obrigado. Recebemos tudo.</h2>
+          <p>Vamos analisar as suas respostas e entrar em contato pelo WhatsApp com a proposta para o seu projeto.</p>
+          <p class="assinatura"><span class="assinatura__nome">Igor Pires</span><span>Arquiteto e Urbanista · CAU A294724-2</span></p>
+        </div>
+
+        <div class="nav" id="nav">
+          <button type="button" class="btn btn--ghost" id="voltar">← Voltar</button>
+          <div><span class="label enter">ou pressione <b>Enter ↵</b></span>
+            <button type="button" class="btn btn--primary" id="avancar"><span id="txtAvancar">Continuar</span> <span class="seta" aria-hidden="true">→</span></button></div>
+        </div>
+        <p class="aviso-erro" id="avisoErro" role="alert">Não foi possível enviar agora. Verifique a sua conexão e tente de novo.</p>
+      </form>
+    </div>
+  </main>
+
+
+  <footer>
+    <span class="label" id="rotuloPasso">Pergunta 1 de 25</span>
+    <span class="label">Igor Pires · Arquiteto e Urbanista · CAU A294724-2</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const body=document.body;
+  const passos=[...document.querySelectorAll('.passo')], total=passos.length;
+  const barra=document.getElementById('barra');
+  const btnAv=document.getElementById('avancar'), btnVo=document.getElementById('voltar');
+  const txtAv=document.getElementById('txtAvancar');
+  const toque=!matchMedia('(hover:hover)').matches;
+  let atual=0, travado=false;
+
+  // Monta o topo de cada tela (seção + número da pergunta) e as letras de atalho das opções
+  passos.forEach((p,i)=>{
+    const [num,nome]=p.dataset.secao.split('|');
+    p.insertAdjacentHTML('afterbegin','<div class="sec-top"><span class="sec-num">'+num+'</span><span class="label">'+nome+'</span><span class="q-num">'+(i+1)+' / '+total+'</span></div>');
+    p.querySelectorAll(':scope > .opcoes span').forEach((s,k)=>s.insertAdjacentHTML('afterbegin','<kbd>'+String.fromCharCode(65+k)+'</kbd>'));
+    const op=p.querySelector(':scope > .opcoes');
+    if(op) op.insertAdjacentHTML('afterend','<p class="atalho">Tecle a letra da opção'+(op.querySelector('[type=checkbox]')?', depois <kbd>Enter</kbd>':'')+'</p>');
+    else if(p.querySelector(':scope > textarea')) p.insertAdjacentHTML('beforeend','<p class="atalho"><kbd>Shift</kbd> + <kbd>Enter</kbd> para nova linha</p>');
+  });
+
+  function mostrar(i){
+    atual=i;
+    passos.forEach((p,k)=>p.classList.toggle('ativo',k===i));
+    barra.style.width=(i/total*100)+'%';
+    document.getElementById('rotuloPasso').textContent='Pergunta '+(i+1)+' de '+total;
+    txtAv.textContent=i===total-1?'Enviar respostas':(i===0?'Continuar':'OK');
+    window.scrollTo({top:0,behavior:'smooth'});
+    // No computador, o cursor já vai para o campo; no celular o teclado não abre sozinho
+    if(!toque){ const f=passos[i].querySelector('input[type=text],input[type=tel],input[type=email],textarea'); if(f) setTimeout(()=>f.focus({preventScroll:true}),380); else document.activeElement&&document.activeElement.blur(); }
+  }
+  function avancar(){ if(!valido())return; atual<total-1?mostrar(atual+1):enviar(); }
+
+  document.getElementById('comecar').onclick=()=>{ body.classList.replace('no-form','em-form'); mostrar(0); };
+  btnVo.onclick=()=>{
+    if(atual>0) mostrar(atual-1);
+    else { body.classList.replace('em-form','no-form'); window.scrollTo({top:0}); }
+  };
+  btnAv.onclick=avancar;
+
+  function valido(){
+    let ok=true;
+    passos[atual].querySelectorAll('.campo.obrig').forEach(c=>{
+      const inp=c.querySelector('input'), vazio=!inp.value.trim();
+      c.classList.toggle('erro',vazio); c.querySelector('.dica').hidden=!vazio;
+      inp.setAttribute('aria-invalid',vazio?'true':'false');
+      if(vazio&&ok){inp.focus();ok=false}
+    });
+    return ok;
+  }
+  document.querySelectorAll('.campo.obrig input').forEach(i=>i.addEventListener('input',()=>{
+    const c=i.closest('.campo'); c.classList.remove('erro'); c.querySelector('.dica').hidden=true;
+  }));
+
+  // Escolha única: marca e passa sozinha para a próxima pergunta
+  passos.forEach((p,i)=>p.querySelectorAll(':scope > .opcoes input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
+    if(i===total-1||travado)return; travado=true;
+    setTimeout(()=>{ travado=false; if(atual===i) avancar(); },420);
+  })));
+
+  document.querySelectorAll('.contador').forEach(c=>{
+    const out=c.querySelector('output');
+    c.querySelectorAll('button').forEach(b=>b.onclick=()=>{out.textContent=Math.max(0,+out.textContent + +b.dataset.d)});
+  });
+
+  document.addEventListener('keydown',e=>{
+    if(!body.classList.contains('em-form')||document.getElementById('fim').classList.contains('ativo'))return;
+    const t=e.target, emTexto=/^(INPUT|TEXTAREA)$/.test(t.tagName)&&!/radio|checkbox/.test(t.type);
+    if(e.key==='Enter'){
+      if(t.tagName==='BUTTON')return;
+      if(t.tagName==='TEXTAREA'&&(e.shiftKey||toque))return; // nova linha
+      e.preventDefault();
+      // Na tela de dados, "Enter" passa de um campo para o outro
+      const campos=[...passos[atual].querySelectorAll('input[type=text],input[type=tel],input[type=email]')];
+      const prox=campos[campos.indexOf(t)+1];
+      if(atual===0&&prox){prox.focus();return}
+      t.blur&&t.blur(); avancar(); return;
+    }
+    // Letras A, B, C… escolhem a opção
+    if(!emTexto&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      const k=e.key.toUpperCase().charCodeAt(0)-65;
+      const ins=passos[atual].querySelectorAll(':scope > .opcoes input');
+      if(k>=0&&ins[k]){ e.preventDefault(); const x=ins[k]; x.checked=x.type==='checkbox'?!x.checked:true; x.dispatchEvent(new Event('change',{bubbles:true})); }
+    }
+  });
+
+  async function enviar(){
+    const form=document.getElementById('form'), dados={};
+    for(const [k,v] of new FormData(form).entries()){ if(!v)continue; dados[k]=dados[k]?dados[k]+', '+v:v; }
+    document.querySelectorAll('.contador output').forEach(o=>dados[o.dataset.nome]=o.textContent);
+    if(dados.Nome) dados.subject='Novo briefing de edícula · '+dados.Nome;
+    btnAv.disabled=true; txtAv.textContent='Enviando';
+    document.getElementById('avisoErro').style.display='none';
+    try{
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(dados)});
+      const j=await r.json(); if(!j.success) throw new Error(j.message);
+      passos.forEach(p=>p.classList.remove('ativo'));
+      barra.style.width='100%';
+      document.getElementById('nav').style.display='none';
+      document.getElementById('fim').classList.add('ativo');
+      document.getElementById('rotuloPasso').textContent='Concluído';
+    }catch(err){
+      document.getElementById('avisoErro').style.display='block';
+      btnAv.disabled=false; txtAv.textContent='Enviar respostas';
+    }
+  }
+})();
+</script>
+</body>
+</html>
