@@ -534,11 +534,6 @@
     const c=i.closest('.campo'); c.classList.remove('erro'); c.querySelector('.dica').hidden=true;
   }));
 
-  // Escolha única: marca e passa sozinha para a próxima pergunta
-  passos.forEach((p,i)=>p.querySelectorAll(':scope > .opcoes input[type=radio]').forEach(r=>r.addEventListener('change',()=>{
-    if(i===total-1||travado)return; travado=true;
-    setTimeout(()=>{ travado=false; if(atual===i) avancar(); },420);
-  })));
 
   document.querySelectorAll('.contador').forEach(c=>{
     const out=c.querySelector('output');
